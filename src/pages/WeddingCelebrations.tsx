@@ -5,9 +5,9 @@ import { motion } from 'framer-motion';
 import Navigation from '../components/Navigation';
 import { CELEBRATIONS, WEDDING, type Celebration } from '../config/wedding';
 import '../styles/WeddingCelebrations.css';
-import haldiArtwork from '../assets/haldi-artwork.png';
-import sangeetArtwork from '../assets/sangeet-artwork.png';
-import weddingArtwork from '../assets/wedding_artwork.png';
+import haldiArtwork from '../assets/haldi-artwork.webp';
+import sangeetArtwork from '../assets/sangeet-artwork.webp';
+import weddingArtwork from '../assets/wedding_artwork.webp';
 import { jsPDF } from 'jspdf';
 
 

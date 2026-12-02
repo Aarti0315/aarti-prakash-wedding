@@ -3,12 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from '../context/AppContext';
 import '../styles/HaveliEntrance.css';
-import palaceImage from '../assets/palace.png';
-import palaceOpeningBg from '../assets/royal_haveli_courtyard_portrait.png';
-import palaceDoorLeft from '../assets/palace_door_left.png';
-import palaceDoorRight from '../assets/palace_door_right.png';
-import palaceEntranceFrame from '../assets/palace_entrance_frame.png';
-
+import palaceImage from '../assets/palace.webp';
+import palaceOpeningBg from '../assets/royal_haveli_courtyard_portrait.webp';
+import palaceDoorLeft from '../assets/palace_door_left.webp';
+import palaceDoorRight from '../assets/palace_door_right.webp';
+import palaceEntranceFrame from '../assets/palace_entrance_frame.webp';
 type Scene = 'cinematic' | 'doors' | 'opening' | 'open' | 'transitioning';
 
 interface Petal {
