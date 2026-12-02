@@ -30,10 +30,32 @@ const HaveliEntrance: React.FC = () => {
   
   const cinematicTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // After 3.5s cinematic, show doors
+    // Preload entrance images while the cinematic scene plays
   useEffect(() => {
+    const imagesToPreload = [
+      palaceImage,
+      palaceOpeningBg,
+      palaceDoorLeft,
+      palaceDoorRight,
+      palaceEntranceFrame,
+    ];
+
+    const preloadedImages = imagesToPreload.map((src) => {
+      const image = new Image();
+      image.src = src;
+      return image;
+    });
+
+    // Keep image references alive until the effect is cleaned up
     cinematicTimer.current = setTimeout(() => setScene('doors'), 7000);
-    return () => { if (cinematicTimer.current) clearTimeout(cinematicTimer.current); };
+
+    return () => {
+      if (cinematicTimer.current) clearTimeout(cinematicTimer.current);
+      preloadedImages.forEach((image) => {
+        image.onload = null;
+        image.onerror = null;
+      });
+    };
   }, []);
 
 const handleEnter = () => {
