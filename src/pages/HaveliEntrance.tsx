@@ -190,8 +190,8 @@ const handleEnter = () => {
                 transformStyle: 'preserve-3d',
                 zIndex: 1,
               }}
-              initial={{ scale: 2.8, y: 20 }}
-              animate={{ scale: 2.8, y: 20 }}
+              initial={{ scale: 2.8, y: -35 }}
+              animate={{ scale: 2.8, y: -35}}
             >
 
             
