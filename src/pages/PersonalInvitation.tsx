@@ -172,19 +172,16 @@ Please come and celebrate this new beginning with me. I really want you there.
 With lots and lots of love,
 Aarti ❤️`,
 
-  panga: `Hey Panga! ❤️
+  panga: `Hello meri jaaan! ❤️
 
-So, the day we've talked about, dreamed about and waited for is finally coming!
+Jis din ka hum itne time se intezaar kar rahe the, woh din aa hi gaya! Humari shaadi ka din! 🥹
+Bas do month or fir hum hamesha k liye saath ho jaenge or hame koi alag nhi kr skta! 🥰
+Meri life ka sabse khubsurat din vo hoga jab mera haath aapke hatho m diya jaega or fir us hath ko koi chhuda nhi paega! 🥹
 
-From being my Panga to becoming my forever person, you've made my life so much more beautiful. I don't know how to explain how special it feels to begin this new journey with you.
-
-I know we have our little fights, endless teasing, silly moments and all kinds of madness, but I wouldn't trade any of it for anything.
-
-And now, it's time for our forever to begin!
-
-I hope you know that no matter how much life changes, you'll always be my favourite person to annoy, laugh with and love.
-
-Here's to us, our dreams and a lifetime of togetherness.
+I love you so much meri jaan . Tere saath puri life bitane k liye m bahot jyada excited hu! 🥰
+bas jaldi se ye kuch time bhi bit jao . sabse pehle tujhe invite kr rhi hu apni shadi m 
+if tu nhiaaaega to m shadi nhi karungi yaad rakhna . please jaldi se mujhe lene aaja 
+i love you bubu ..❤️
 
 Love you, Panga!
 Your Aaru ❤️`,
