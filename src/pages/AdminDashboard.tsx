@@ -1,24 +1,35 @@
 import React, { useState, useEffect } from 'react';
-import { fetchGuestVisits, type GuestVisit, SUPABASE_CONFIGURED } from '../lib/supabase';
+import {
+  fetchGuestVisits,
+  signInAdmin,
+  type GuestVisit,
+  SUPABASE_CONFIGURED,
+} from '../lib/supabase';
 import '../styles/AdminDashboard.css';
 
 // ⚠️ Change this password before deploying to production
-const ADMIN_PASSWORD = 'AP2027';
+
 
 type Phase = 'login' | 'loading' | 'dashboard';
 
 const AdminDashboard: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('login');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [guests, setGuests] = useState<GuestVisit[]>([]);
-  const [adminToken, setAdminToken] = useState('');
 
-  // Check if already authenticated
+  // Check if an admin token is already saved
   useEffect(() => {
-    if (localStorage.getItem('admin-authenticated') === 'true') {
+    const savedToken = localStorage.getItem('admin-token');
+
+    if (savedToken) {
+
       setPhase('loading');
-      loadData('');
+      loadData(savedToken);
+    } else {
+      localStorage.removeItem('admin-authenticated');
+      setPhase('login');
     }
   }, []);
 
@@ -27,25 +38,39 @@ const AdminDashboard: React.FC = () => {
     setGuests(data);
     setPhase('dashboard');
   };
+  const handleLogin = async () => {
+    setError('');
 
-  const handleLogin = () => {
-    if (password === ADMIN_PASSWORD) {
-      localStorage.setItem('admin-authenticated', 'true');
-      setError('');
-      setPhase('loading');
-      loadData(adminToken);
-    } else {
-      setError('Incorrect password. Please try again.');
+    if (!email.trim() || !password) {
+      setError('Please enter your admin email and password.');
+      return;
     }
+
+    setPhase('loading');
+
+    const result = await signInAdmin(email.trim(), password);
+
+    if (!result.success || !result.token) {
+      setError(result.error || 'Login failed. Please try again.');
+      setPhase('login');
+      return;
+    }
+
+    localStorage.setItem('admin-authenticated', 'true');
+    localStorage.setItem('admin-token', result.token);
+
+
+    await loadData(result.token);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('admin-authenticated');
-    setPassword('');
-    setAdminToken('');
-    setGuests([]);
-    setPhase('login');
-  };
+const handleLogout = () => {
+  localStorage.removeItem('admin-authenticated');
+  localStorage.removeItem('admin-token');
+  setEmail('');
+  setPassword('');
+  setGuests([]);
+  setPhase('login');
+};
 
   const formatDate = (iso: string | undefined) => {
     if (!iso) return '—';
@@ -73,24 +98,28 @@ const AdminDashboard: React.FC = () => {
           <p className="admin-subtitle">Aarti &amp; Prakash — Guest Tracking</p>
           <div className="admin-divider" />
 
-          {SUPABASE_CONFIGURED ? (
-            <div className="admin-token-row">
-              <label className="admin-label">Supabase JWT Token (for data access)</label>
-              <input
-                type="password"
-                className="admin-input"
-                placeholder="Paste your Supabase auth token"
-                value={adminToken}
-                onChange={e => setAdminToken(e.target.value)}
-              />
-              <p className="admin-token-hint">
-                Get this from your Supabase project → Authentication → Users → Session token,
-                or use the Supabase dashboard.
-              </p>
-            </div>
-          ) : null}
+          <div className="admin-token-row">
+            <label className="admin-label">Admin Email</label>
+            <input
+              type="email"
+              className="admin-input"
+              placeholder="Enter your Supabase admin email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              autoComplete="username"
+            />
+          </div>
 
-          <label className="admin-label">Dashboard Password</label>
+          <label className="admin-label">Admin Password</label>
+          <input
+            type="password"
+            className="admin-input"
+            placeholder="Enter your admin password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleLogin()}
+            autoComplete="current-password"
+          />
           <input
             type="password"
             className="admin-input"
@@ -104,7 +133,7 @@ const AdminDashboard: React.FC = () => {
           <button className="admin-btn" onClick={handleLogin}>
             Enter Dashboard
           </button>
-          <p className="admin-hint">Default password: AP2027 — change in AdminDashboard.tsx before deploying</p>
+
         </div>
       </div>
     );

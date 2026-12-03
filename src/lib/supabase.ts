@@ -9,7 +9,41 @@ console.log('Supabase config:', {
   keyLoaded: !!SUPABASE_ANON_KEY,
 });
 export const SUPABASE_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+export async function signInAdmin(
+  email: string,
+  password: string
+): Promise<{ success: boolean; token?: string; error?: string }> {
+  if (!SUPABASE_CONFIGURED) {
+    return { success: false, error: 'Supabase is not configured.' };
+  }
 
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY!,
+        },
+        body: JSON.stringify({ email, password }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: data.msg || data.message || 'Invalid email or password.',
+      };
+    }
+
+    return { success: true, token: data.access_token };
+  } catch (err) {
+    return { success: false, error: String(err) };
+  }
+}
 export interface GuestVisit {
   id?: string;
   guest_name: string;
