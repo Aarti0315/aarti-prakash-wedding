@@ -36,7 +36,7 @@ const flapVariants: Variants = {
 /* ── Personal messages for special guests ─────────────────────── */
 
 const SPECIAL_MESSAGES: Record<string, string> = {
-  ankita: `Where do I even begin? We've been friends since 7th standard, and you've seen so many chapters of my life. My happiness, my problems, my little secrets, the people who came into my life and the ones who left — you know it all.
+  ankita: `Where do I even begin? We've been friends since so long, and you've seen so many chapters of my life. My happiness, my problems, my little secrets, the people who came into my life and the ones who left — you know it all.
 
 Life has taken us to different places, and even though we don't get to meet as often as we'd like, some friendships never become distant.
 
@@ -88,7 +88,7 @@ Aarti ❤️`,
 
   atithi: `Life has a funny and beautiful way of bringing people closer, doesn't it?
 
-We met in 7th standard, and with time, our friendship grew into something so special. And now look at us — you've already started your married-life journey, and it's finally my turn!
+We met in kelash park , and with time, our friendship grew into something so special. And now look at us — you've already started your married-life journey, and it's finally my turn!
 
 I know you understand the excitement, emotions, nervousness and happiness that come with this beautiful new beginning.
 
@@ -101,7 +101,7 @@ From one bride to another, I really want you there! 🥹
 With love,
 Aarti ❤️`,
 
-  sakshi: `We met in 8th standard, and I'm genuinely happy that life brought you into my world.
+  sakshi: `I'm genuinely happy that life brought you into my world.
 
 You're one of those people I simply love having in my life. Even when time passes and we don't meet as often, the affection remains.
 
@@ -292,12 +292,19 @@ const [savedName, setSavedName] = useState('');
   const [flapOpen, setFlapOpen] = useState(false);
 
   /* ── handlers ───────────────────────────────────────────────────── */
- const handleSubmit = async () => {
+
+const handleSubmit = async () => {
   const first = firstName.trim();
   const last = lastName.trim();
+  const message = guestMessage.trim();
 
   if (first.length < 2 || last.length < 2) {
     setNameError('Please enter both your first name and last name.');
+    return;
+  }
+
+  if (!message) {
+    setNameError('A little blessing from you would make our day even more special. ❤️');
     return;
   }
 
@@ -308,7 +315,13 @@ const [savedName, setSavedName] = useState('');
   setSavedName(fullName);
   setGuestName(fullName);
 
-  await saveGuestVisit(fullName, guestMessage);
+  const result = await saveGuestVisit(fullName, message);
+
+  if (!result.success) {
+    setNameError('Your blessing could not be saved. Please try again.');
+    setPhase('input');
+    return;
+  }
 
   setPhase('envelope');
 
@@ -316,6 +329,7 @@ const [savedName, setSavedName] = useState('');
   setTimeout(() => setFlapOpen(true), 2500);
   setTimeout(() => setPhase('letter'), 4000);
 };
+
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') handleSubmit();
@@ -431,30 +445,42 @@ const [savedName, setSavedName] = useState('');
     maxLength={40}
   />
 
-  {nameError && <p className="pi-error-msg" role="alert">{nameError}</p>}
+  
 </div>
-        <div className="pi-input-group">
+
+       <div className="pi-input-group">
   <textarea
     className="pi-input pi-message-input"
-    placeholder="Write your blessings or a special message for us ."
+    placeholder="Write your blessings or a special message for us."
     value={guestMessage}
-    onChange={(e) => setGuestMessage(e.target.value)}
+    onChange={(e) => {
+      setGuestMessage(e.target.value);
+      if (nameError) setNameError('');
+    }}
     rows={4}
     maxLength={1000}
     aria-label="Your blessings or message"
   />
 </div>
+
+{nameError && <p className="pi-error-msg" role="alert">{nameError}</p>}
               <p className="pi-privacy-note" id="pi-privacy">
                 ✦ Your name and message will be saved privately for Aarti & Prakash.
               </p>
 
-              <button
-                className="pi-submit-btn"
-                onClick={handleSubmit}
-              disabled={firstName.trim().length < 2 || lastName.trim().length < 2}
-              >
-               Send Your Blessings ✦
-              </button>
+              
+<button
+  className="pi-submit-btn"
+  onClick={handleSubmit}
+  disabled={
+    firstName.trim().length < 2 ||
+    lastName.trim().length < 2 ||
+    guestMessage.trim().length === 0
+  }
+>
+  Send Your Blessings ✦
+</button>
+
             </div>
           </motion.div>
         )}
