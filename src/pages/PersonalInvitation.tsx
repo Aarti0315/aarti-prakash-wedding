@@ -231,7 +231,7 @@ const SPECIAL_GUESTS: Record<string, string> = {
   'batli|chandravanshi': 'batli',
   'laxmi|gupta': 'laxmi',
   'atithi|singh': 'atithi',
-  'ishwari|iyyer': 'ishwari',
+  'ishwari|iyer': 'ishwari',
   'sejal|gupta': 'sejal',
   'prakash|prajapati': 'panga',
   
